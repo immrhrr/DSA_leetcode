@@ -4,29 +4,30 @@ public:
         int n=s.size();
         stack<char>st;
         for(int i=0;i<n;i++){
-             if(st.empty()){
+            if(st.empty()){
                 st.push(s[i]);
-                continue;
-            }
-            char ch=s[i];
-            int curr=ch-'0';
-            int top=st.top()-'0';
-            if(abs(top-curr)==1||abs(top-curr)==25){
-                st.pop();
             }
             else{
-                st.push(s[i]);
+                char last=st.top();
+                char curr=s[i];
+                st.push(curr);
+                if(abs(last-curr)==1||abs(last-curr)==25){
+                    st.pop();
+                    st.pop();
+                }
+
             }
-           
         }
         string ans;
-        while(!st.empty()){
+        if(st.empty()){
+            return ans;
+        }
+        int m=st.size();
+        for(int i=0;i<m;i++){
             ans+=st.top();
             st.pop();
         }
         reverse(ans.begin(),ans.end());
         return ans;
-
-        
     }
 };
