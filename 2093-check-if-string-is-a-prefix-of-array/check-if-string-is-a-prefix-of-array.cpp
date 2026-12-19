@@ -8,6 +8,9 @@ public:
             if(t.size()==n){
                 return s==t;
             }
+            else if(t.size()>n){
+                return false;
+            }
         }
         return false;
     }
