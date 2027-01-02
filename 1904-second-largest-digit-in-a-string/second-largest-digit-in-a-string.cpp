@@ -1,21 +1,20 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        vector<int>temp(10,-1);
+       int maxi=-1;
+       int ans=-1;
         for(int i=0;i<s.size();i++){
             if(isdigit(s[i])){
-                temp[s[i]-'0']=1;
+                int curr=s[i]-'0';
+                if(curr>maxi){
+                    ans=maxi;
+                    maxi=curr;
+                }
+                else if(maxi>curr&&curr>ans){
+                    ans=curr;
+                }
             }
         }
-        for(int i=9;i>=0;i--){
-            if(temp[i]!=-1){
-                temp[i]=-1;
-                break;
-            }
-        }
-        for(int i=9;i>=0;i--){
-            if(temp[i]!=-1)return i;
-        }
-        return -1;
+        return ans;
     }
 };
